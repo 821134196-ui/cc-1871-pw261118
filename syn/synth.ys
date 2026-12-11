@@ -1,0 +1,21 @@
+#------------------------------------------------------------------------------
+# Yosys synthesis script for pos_cdc_top
+# Target-independent generic synthesis; proves combinational/sequential
+# cleanliness (no latches, no combinational loops) and reports cell counts.
+# Run from the repository root:  yosys -s syn/synth.ys
+#------------------------------------------------------------------------------
+read_verilog rtl/sync_reg.v rtl/qdec_sample.v rtl/async_fifo.v rtl/pos_cdc_top.v
+hierarchy -top pos_cdc_top
+proc
+flatten
+opt
+check -assert
+# latch audit: after opt, all storage must be clocked flip-flops ($dff*);
+# any inferred latch would make these counts non-zero and fail the run.
+select -assert-count 0 t:$dlatch
+select -assert-count 0 t:$adlatch
+memory
+opt
+check -assert
+stat
+write_verilog -noexpr -noattr syn/pos_cdc_netlist.v

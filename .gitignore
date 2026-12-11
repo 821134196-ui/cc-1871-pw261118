@@ -32,3 +32,10 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# EDA simulation / synthesis outputs
+sim/
+syn/*.v
+syn/*.log
+*.vcd
+*.out
